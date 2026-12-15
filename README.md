@@ -57,6 +57,17 @@ flutter build apk --debug
 flutter build ios --no-codesign
 ```
 
+## CI/CD 및 자동 배포 (GitHub Actions)
+
+- **CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))**: `main` 푸시 및 PR마다 자동 실행됩니다.
+  - `flutter analyze` & `flutter test`
+  - Android Release APK 자동 빌드 → Actions 실행 페이지의 **`mytts-android-apk`** 아티팩트에서 다운로드 가능
+  - Flutter Web 번들 빌드 검증 (`mytts-web-bundle`)
+  - `main` 푸시 / 수동 실행 시 `macos-latest`에서 iOS 무서명 빌드(`flutter build ios --release --no-codesign`) 검증
+- **웹 자동 배포 ([`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml))**: `main` 병합 시 GitHub Pages로 자동 배포됩니다.
+  - 배포 주소: `https://acmsoft4.github.io/MyTTS/` (HTTPS 환경이므로 브라우저 마이크 녹음 · 내 목소리 만들기까지 동작)
+  - 최초 1회 자동 활성화가 권한상 보류되면 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정한 뒤 워크플로우를 다시 실행하세요.
+
 ## API 키 보안 안내
 
 Gemini API 키는 코드나 저장소에 포함하지 않으며, 앱의 **[사전·설정]** 탭에서 사용자가 직접 입력합니다.
